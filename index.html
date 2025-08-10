@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I ❤️ YOU - Zonaira</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 🌈 Animated neon background */
+    body::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, #ff2e63 0%, #f4a261 25%, #2ec4b6 50%, #5e239d 75%, #ff2e63 100%);
+      animation: backgroundGlow 15s linear infinite;
+      z-index: 0;
+      filter: blur(100px);
+    }
+
+    @keyframes backgroundGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .glow-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: #ffffff66;
+      filter: blur(6px);
+      animation: glow 3s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    .glow-left { left: 20px; }
+    .glow-right { right: 20px; }
+
+    @keyframes glow {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    .container {
+      position: relative;
+      font-size: 5vw;
+      font-weight: bold;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      z-index: 3;
+      animation: fadeIn 2s ease-in;
+      text-shadow: 0 0 20px #fff;
+    }
+
+    .container:hover {
+      transform: scale(1.05);
+    }
+
+    .heart {
+      color: red;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .message {
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      color: white;
+      text-shadow: 0 0 10px #000;
+      z-index: 3;
+      animation: fadeIn 3s ease-in;
+    }
+
+    .name {
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .button-wrapper {
+      margin-top: 2rem;
+      z-index: 3;
+    }
+
+    .envelope-button {
+      padding: 15px 30px;
+      background: #ff2e63;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ff2e63, 0 0 40px #ff2e63;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .envelope-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #ff2e63, 0 0 60px #ff2e63;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 500px;
+      animation: openLetter 1s ease forwards;
+      box-shadow: 0 0 30px #ff2e63;
+    }
+
+    @keyframes openLetter {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content h2 {
+      color: #e63946;
+    }
+
+    .modal-content p {
+      color: #333;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .close-btn {
+      margin-top: 1.5rem;
+      padding: 10px 20px;
+      background: #e63946;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .hearts, .sparkles {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .heart-shape, .sparkle {
+      position: absolute;
+      animation: float 10s linear infinite;
+      opacity: 0.7;
+    }
+
+    .heart-shape {
+      color: red;
+      font-size: 1.5rem;
+    }
+
+    .sparkle {
+      color: white;
+      font-size: 0.8rem;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.8) rotate(0deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-bar glow-left"></div>
+  <div class="glow-bar glow-right"></div>
+
+  <div class="container" id="mainText">
+    I <span class="heart">❤️</span> YOU
+  </div>
+
+  <div class="message"><span class="name">Zonaira Ahsan</span>, forever and always... 💫</div>
+
+  <div class="button-wrapper">
+    <button class="envelope-button" onclick="openLetter()">💌 Open Love Letter</button>
+  </div>
+
+  <div class="modal" id="loveModal">
+    <div class="modal-content">
+      <h2>Dear Zonaira ❤️</h2>
+      <p>
+        Since the day you came into my life, everything has changed.<br />
+        You make my world beautiful with your love, laughter, and smile.<br />
+        I promise to cherish you forever. I love you endlessly.Lets start a new life where you and me only.Please forgive me.
+      </p>
+      <button class="close-btn" onclick="closeLetter()">Close</button>
+    </div>
+  </div>
+
+  <div class="hearts">
+    <div class="heart-shape" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="heart-shape" style="left: 25%; animation-delay: 2s;">❤️</div>
+    <div class="heart-shape" style="left: 45%; animation-delay: 4s;">❤️</div>
+    <div class="heart-shape" style="left: 65%; animation-delay: 6s;">❤️</div>
+    <div class="heart-shape" style="left: 85%; animation-delay: 1s;">❤️</div>
+  </div>
+
+  <div class="sparkles">
+    <div class="sparkle" style="left: 15%; animation-delay: 1s;">✨</div>
+    <div class="sparkle" style="left: 35%; animation-delay: 3s;">✨</div>
+    <div class="sparkle" style="left: 55%; animation-delay: 5s;">✨</div>
+    <div class="sparkle" style="left: 75%; animation-delay: 7s;">✨</div>
+    <div class="sparkle" style="left: 90%; animation-delay: 2s;">✨</div>
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById("loveModal").style.display = "flex";
+    }
+
+    function closeLetter() {
+      document.getElementById("loveModal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
